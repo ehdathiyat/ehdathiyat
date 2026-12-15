@@ -1,0 +1,6 @@
+// مثال فقط — لا ترفعي هذا الملف فوق config.js الحالي.
+// احتفظي بإعدادات Supabase الحالية في config.js.
+window.EHDATHIYAT_CONFIG = {
+  url: "YOUR_SUPABASE_PROJECT_URL",
+  anonKey: "YOUR_SUPABASE_PUBLISHABLE_KEY"
+};

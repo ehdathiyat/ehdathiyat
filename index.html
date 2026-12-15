@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06172d">
+  <meta name="description" content="إحداثيات منصة صحفية مستقلة، تقدم تغطية وتحليلات متعددة المجالات لفهم عالم سريع التغير.">
+  <title>إحداثيات | منصة صحفية مستقلة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="topline">
+      <div class="date-weather"><span id="todayDate">إحداثيات | منصة صحفية مستقلة</span><span class="weather">◉ قراءة أوسع للعالم</span></div>
+      <div class="top-actions">
+        <a href="#latest">آخر المنشورات</a>
+        <a href="#about">عن إحداثيات</a>
+        <button class="search-jump" type="button" id="focusSearch">⌕ بحث</button>
+      </div>
+    </div>
+    <a class="brand" href="index.html" aria-label="إحداثيات - الرئيسية">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-copy"><strong>إحداثيات</strong><small>ما وراء الحدث.. رؤية أوسع لواقع متغير</small></span>
+    </a>
+  </header>
+
+  <nav class="main-nav" aria-label="القائمة الرئيسية">
+    <a class="nav-home" href="index.html">⌂ الرئيسية</a>
+    <a href="#latest">السياسة والشؤون الدولية</a>
+    <a href="#latest">الاقتصاد والأسواق</a>
+    <a href="#latest">المجتمع</a>
+    <a href="#latest">الثقافة والفنون</a>
+    <a href="#latest">التكنولوجيا والعلوم</a>
+    <a href="#latest">تقارير وتحقيقات</a>
+    <a href="#opinions">التحليلات والرأي</a>
+    <a href="#about">عن إحداثيات</a>
+    <button class="contact-nav" type="button" data-open-contact>✉ اتصل بنا</button>
+  </nav>
+
+  <div class="breaking"><strong>إحداثيات | آخر المستجدات</strong><span>تابع التغطيات والتحليلات المنشورة عبر أقسام المنصة.</span></div>
+
+  <section class="hero" aria-label="واجهة إحداثيات">
+    <div class="hero-copy">
+      <span class="eyebrow">منصة صحفية مستقلة</span>
+      <h1>تحولات عالمية..<br><em>وتحديات متصاعدة</em></h1>
+      <p>إحداثيات تضعك في قلب المشهد</p>
+      <a class="gold-button" href="#latest">استكشف المنصة ←</a>
+    </div>
+    <div class="hero-dots" aria-hidden="true">● ● ● ●</div>
+  </section>
+
+  <main class="dashboard">
+    <aside class="side-panel data-panel" id="data">
+      <h2>▥ أرقام وبيانات</h2>
+      <div class="data-content">
+        <div class="data-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="stats-grid">
+          <div class="stat"><b id="articleCount">—</b><small>منشورات منشورة</small></div>
+          <div class="stat"><b id="analystCount">—</b><small>ملفات محللين</small></div>
+          <div class="stat"><b>24/7</b><small>منصة رقمية</small></div>
+          <div class="stat"><b id="categoryCount">—</b><small>أقسام المنصة</small></div>
+        </div>
+        <p class="panel-note">بيانات المنصة تتحدث وفق المحتوى المنشور.</p>
+      </div>
+    </aside>
+
+    <section class="main-content" id="latest">
+      <div class="section-heading"><h2>⚡ آخر الأخبار</h2><a href="#latest" id="showAll">عرض الكل ←</a></div>
+      <form class="search-form" id="searchForm">
+        <input id="searchInput" type="search" placeholder="ابحث في الأخبار والتحليلات..." aria-label="ابحث في الأخبار والتحليلات">
+        <button type="submit">بحث</button>
+      </form>
+      <div class="category-filters" id="categoryFilters" aria-label="تصفية حسب القسم"></div>
+      <div class="article-grid" id="articlesGrid">
+        <div class="empty-state">سيظهر المحتوى المنشور هنا بعد إضافته من لوحة الإدارة.</div>
+      </div>
+    </section>
+
+    <aside class="side-panel opinions-panel" id="opinions">
+      <h2>✒ مقالات رأي</h2>
+      <div class="opinions-list" id="opinionList"><div class="empty-state">لا توجد مقالات رأي منشورة حاليًا.</div></div>
+    </aside>
+  </main>
+
+  <section class="about-band" id="about">
+    <div class="about-decoration" aria-hidden="true"></div>
+    <div class="about-text">
+      <span class="about-kicker">عن المنصة</span>
+      <h2>إحداثيات</h2>
+      <p>منصة صحفية مستقلة، تُعنى بتغطية وتحليل القضايا والتحولات التي تشكل عالمنا المعاصر، عبر السياسة والاقتصاد والمجتمع والثقافة والتكنولوجيا.</p>
+    </div>
+    <div class="founder-card">
+      <strong>ميار شرف الدين</strong>
+      <span>صحفية وكاتبة</span>
+      <b>مؤسسة منصة إحداثيات</b>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html"><span>إحداثيات</span><b>◎</b></a>
+    <div class="footer-links">
+      <a href="#about">عن إحداثيات</a>
+      <a href="admin.html">تسجيل الفريق</a>
+      <a href="#" data-open-contact>اتصل بنا</a>
+      <a href="#latest">خريطة الموقع</a>
+    </div>
+    <small>© <span id="yearNow"></span> إحداثيات - جميع الحقوق محفوظة</small>
+  </footer>
+
+  <button class="whatsapp-float" type="button" data-open-contact aria-label="التواصل مع إحداثيات عبر واتساب">◉</button>
+
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <section class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+      <header class="modal-header"><h2 id="contactTitle">اتصل بنا</h2><button type="button" class="modal-close" data-close-contact aria-label="إغلاق">×</button></header>
+      <div class="modal-content">
+        <p>للتواصل مع مؤسسة منصة إحداثيات، اختاري وسيلة التواصل المناسبة:</p>
+        <a class="contact-option whatsapp-option" href="https://wa.me/201143289559" target="_blank" rel="noopener">◉ التواصل عبر واتساب<br><strong>01143289559</strong></a>
+        <a class="contact-option email-option" href="mailto:ehdathiyat.media@gmail.com">✉ أرسل لنا بريدًا إلكترونيًا<br><strong>ehdathiyat.media@gmail.com</strong></a>
+        <div class="modal-signoff">مع تحيات<br><strong>مؤسسة منصة إحداثيات</strong></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="articleModal" aria-hidden="true">
+    <section class="article-modal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
+      <header class="modal-header"><h2 id="articleModalTitle">إحداثيات</h2><button type="button" class="modal-close" data-close-article aria-label="إغلاق">×</button></header>
+      <div class="article-modal-content" id="articleModalContent"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
