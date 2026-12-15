@@ -1,138 +1,95 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#06172d">
-  <meta name="description" content="إحداثيات منصة صحفية مستقلة، تقدم تغطية وتحليلات متعددة المجالات لفهم عالم سريع التغير.">
-  <title>إحداثيات | منصة صحفية مستقلة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إحداثيات | نحو قراءة أعمق للعالم</title>
+<meta name="description" content="منصة إحداثيات الصحفية المستقلة: أخبار وتقارير وتحليلات في السياسة والاقتصاد والمجتمع والثقافة والتكنولوجيا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06182a;--navy2:#102c47;--gold:#d6ad68;--cream:#f2eee6;--ink:#14263a;--muted:#6b7785}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Cairo,Arial,sans-serif;line-height:1.8}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1500px,96%);margin:auto}
+.top{background:#03111e;color:#e9e9e9;padding:6px 3%;display:flex;justify-content:space-between;gap:12px;font-size:12px}
+.mast{position:relative;overflow:hidden;min-height:150px;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;color:white;background:radial-gradient(ellipse at 22% 40%,#d6ad6830,transparent 42%),linear-gradient(110deg,#041322,#10304d 60%,#06182a);border-bottom:2px solid var(--gold)}
+.mast:before{content:"";position:absolute;inset:0;opacity:.28;background-image:radial-gradient(circle,#e7c88e 1px,transparent 1.7px);background-size:8px 8px;mask-image:radial-gradient(ellipse at 22% 48%,#000,transparent 65%)}
+.brand{display:flex;align-items:center;gap:18px;position:relative}.globe{width:94px;height:94px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:52px;position:relative}.globe:before,.globe:after{content:"";position:absolute;border:1px solid var(--gold);border-radius:50%;inset:10px 28px}.globe:after{inset:28px 10px}.brand h1{font-size:clamp(40px,6vw,68px);line-height:1.15;margin:0;font-weight:800}.brand p{margin:5px 0 0;color:#f0cc8b;font-size:16px;font-weight:700}.mast-note{position:relative;color:#e5c58a;letter-spacing:2px;text-align:left;font-size:12px}
+nav{background:#081a2b;color:white;display:flex;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #31465a}nav a{padding:12px 15px;border-left:1px solid #ffffff18;font-size:13px}nav a:hover,nav a.active{background:var(--gold);color:#102238}
+.ticker{display:flex;align-items:center;background:#e4dfd5;min-height:42px;font-size:13px}.ticker b{background:var(--gold);padding:8px 18px;white-space:nowrap}.ticker span{padding:8px 16px}
+.hero{min-height:390px;color:white;display:flex;align-items:center;background:linear-gradient(90deg,#06182a00 0%,#06182ae8 53%,#06182a 100%),url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1900&q=85') center/cover}
+.hero-copy{width:min(620px,58%);padding:48px 5%}.tag{display:inline-block;background:var(--gold);color:#12243a;font-size:12px;font-weight:800;padding:3px 13px}.hero h2{font-size:clamp(27px,3.4vw,43px);line-height:1.5;margin:12px 0}.hero p{color:#e0e7ef;margin:0}.outline{display:inline-block;border:1px solid var(--gold);color:#f0ce91;border-radius:24px;padding:6px 22px;margin-top:18px;font-size:13px}
+section{padding:30px 0}.heading{display:flex;align-items:center;gap:14px;margin-bottom:17px}.heading h2{font-size:22px;margin:0;white-space:nowrap}.heading i{height:2px;background:var(--gold);flex:1}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 250px;gap:16px;align-items:start}
+.panel{background:var(--navy);color:white;border:1px solid #b8965d;overflow:hidden}.panel h3{color:#edc987;text-align:center;margin:0;padding:10px;border-bottom:1px solid #b8965d;font-size:18px}.data img{height:145px;object-fit:cover}.data p{padding:10px 13px;font-size:13px;text-align:center;margin:0}.panel-link{display:block;text-align:center;color:#f0cc8b;padding:8px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid #e2dacc;box-shadow:0 3px 12px #10243a10;overflow:hidden}.card .photo{height:155px;position:relative;overflow:hidden;background:#19344d}.card img{width:100%;height:100%;object-fit:cover;transition:.3s}.card:hover img{transform:scale(1.04)}.category{position:absolute;bottom:8px;right:8px;background:#e9c887;padding:2px 10px;font-size:11px;font-weight:800}.card-body{padding:12px}.card h3{font-size:14px;line-height:1.8;margin:0 0 6px}.card p{font-size:12px;color:var(--muted);margin:0}.date{font-size:11px;color:#7a8490;margin-top:8px}
+.opinions{padding:0 13px}.opinion{padding:13px 0;border-bottom:1px dashed #718094}.opinion:last-child{border:0}.opinion b{color:#edc987;font-size:13px}.opinion p{margin:3px 0 0;font-size:12px;color:#e0e6ed}
+.about-band{background:linear-gradient(100deg,#06182af5,#102c47ed),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85') center/cover;color:white;padding:38px 6%;display:grid;grid-template-columns:1.5fr 1fr;gap:35px;border-block:4px solid var(--gold)}
+.about-band h2{color:#edc987;margin:0 0 10px;font-size:25px}.about-band p{font-size:13px;color:#e3e9ef;line-height:2.1;margin:6px 0}.founder{border-right:2px solid var(--gold);padding:8px 24px}.founder h3{color:#edc987;font-size:23px;margin:0}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.info{background:white;padding:20px;border-top:3px solid var(--gold)}.info h3{margin:0 0 8px;color:var(--navy)}.info p{margin:0;color:#586575;font-size:13px;line-height:2}
+footer{background:#031321;color:white;padding:25px 5%}footer .foot{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.foot strong{font-size:25px;color:#edc987}.footlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}.copy{text-align:center;border-top:1px solid #ffffff24;margin-top:18px;padding-top:12px;color:#bbc5cf;font-size:11px}
+#liveStatus{font-size:11px;color:#aebdca}
+@media(max-width:1000px){.layout{grid-template-columns:1fr 1fr}.center{grid-column:1/-1;grid-row:1}.cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.top{font-size:10px}.mast{min-height:115px;padding:15px 4%}.globe{width:62px;height:62px;font-size:34px}.globe:before{inset:7px 18px}.globe:after{inset:18px 7px}.brand{gap:10px}.brand h1{font-size:38px}.brand p{font-size:11px}.mast-note{display:none}nav{justify-content:flex-start;flex-wrap:nowrap;overflow:auto}nav a{white-space:nowrap;font-size:11px;padding:9px 12px}.ticker{font-size:11px;overflow:hidden}.ticker span{white-space:nowrap}.hero{min-height:340px;background-position:center}.hero-copy{width:100%;padding:35px 6%;background:#06182a99}.hero h2{font-size:26px}.layout{grid-template-columns:1fr}.center{grid-column:auto;grid-row:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card .photo{height:120px}.card h3{font-size:12px}.about-band{grid-template-columns:1fr;padding:28px 7%;gap:10px}.founder{border-right:0;border-top:1px solid var(--gold);padding:16px 0 0}.info-grid{grid-template-columns:1fr}.data{order:2}.opinion-panel{order:3}.foot{flex-direction:column;text-align:center}.footlinks{justify-content:center}}
+</style>
 </head>
 <body>
-  <header class="masthead">
-    <div class="topline">
-      <div class="date-weather"><span id="todayDate">إحداثيات | منصة صحفية مستقلة</span><span class="weather">◉ قراءة أوسع للعالم</span></div>
-      <div class="top-actions">
-        <a href="#latest">آخر المنشورات</a>
-        <a href="#about">عن إحداثيات</a>
-        <button class="search-jump" type="button" id="focusSearch">⌕ بحث</button>
-      </div>
-    </div>
-    <a class="brand" href="index.html" aria-label="إحداثيات - الرئيسية">
-      <span class="brand-mark" aria-hidden="true">◎</span>
-      <span class="brand-copy"><strong>إحداثيات</strong><small>ما وراء الحدث.. رؤية أوسع لواقع متغير</small></span>
-    </a>
-  </header>
-
-  <nav class="main-nav" aria-label="القائمة الرئيسية">
-    <a class="nav-home" href="index.html">⌂ الرئيسية</a>
-    <a href="#latest">السياسة والشؤون الدولية</a>
-    <a href="#latest">الاقتصاد والأسواق</a>
-    <a href="#latest">المجتمع</a>
-    <a href="#latest">الثقافة والفنون</a>
-    <a href="#latest">التكنولوجيا والعلوم</a>
-    <a href="#latest">تقارير وتحقيقات</a>
-    <a href="#opinions">التحليلات والرأي</a>
-    <a href="#about">عن إحداثيات</a>
-    <button class="contact-nav" type="button" data-open-contact>✉ اتصل بنا</button>
-  </nav>
-
-  <div class="breaking"><strong>إحداثيات | آخر المستجدات</strong><span>تابع التغطيات والتحليلات المنشورة عبر أقسام المنصة.</span></div>
-
-  <section class="hero" aria-label="واجهة إحداثيات">
-    <div class="hero-copy">
-      <span class="eyebrow">منصة صحفية مستقلة</span>
-      <h1>تحولات عالمية..<br><em>وتحديات متصاعدة</em></h1>
-      <p>إحداثيات تضعك في قلب المشهد</p>
-      <a class="gold-button" href="#latest">استكشف المنصة ←</a>
-    </div>
-    <div class="hero-dots" aria-hidden="true">● ● ● ●</div>
-  </section>
-
-  <main class="dashboard">
-    <aside class="side-panel data-panel" id="data">
-      <h2>▥ أرقام وبيانات</h2>
-      <div class="data-content">
-        <div class="data-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="stats-grid">
-          <div class="stat"><b id="articleCount">—</b><small>منشورات منشورة</small></div>
-          <div class="stat"><b id="analystCount">—</b><small>ملفات محللين</small></div>
-          <div class="stat"><b>24/7</b><small>منصة رقمية</small></div>
-          <div class="stat"><b id="categoryCount">—</b><small>أقسام المنصة</small></div>
-        </div>
-        <p class="panel-note">بيانات المنصة تتحدث وفق المحتوى المنشور.</p>
-      </div>
-    </aside>
-
-    <section class="main-content" id="latest">
-      <div class="section-heading"><h2>⚡ آخر الأخبار</h2><a href="#latest" id="showAll">عرض الكل ←</a></div>
-      <form class="search-form" id="searchForm">
-        <input id="searchInput" type="search" placeholder="ابحث في الأخبار والتحليلات..." aria-label="ابحث في الأخبار والتحليلات">
-        <button type="submit">بحث</button>
-      </form>
-      <div class="category-filters" id="categoryFilters" aria-label="تصفية حسب القسم"></div>
-      <div class="article-grid" id="articlesGrid">
-        <div class="empty-state">سيظهر المحتوى المنشور هنا بعد إضافته من لوحة الإدارة.</div>
-      </div>
-    </section>
-
-    <aside class="side-panel opinions-panel" id="opinions">
-      <h2>✒ مقالات رأي</h2>
-      <div class="opinions-list" id="opinionList"><div class="empty-state">لا توجد مقالات رأي منشورة حاليًا.</div></div>
-    </aside>
-  </main>
-
-  <section class="about-band" id="about">
-    <div class="about-decoration" aria-hidden="true"></div>
-    <div class="about-text">
-      <span class="about-kicker">عن المنصة</span>
-      <h2>إحداثيات</h2>
-      <p>منصة صحفية مستقلة، تُعنى بتغطية وتحليل القضايا والتحولات التي تشكل عالمنا المعاصر، عبر السياسة والاقتصاد والمجتمع والثقافة والتكنولوجيا.</p>
-    </div>
-    <div class="founder-card">
-      <strong>ميار شرف الدين</strong>
-      <span>صحفية وكاتبة</span>
-      <b>مؤسسة منصة إحداثيات</b>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <a class="footer-brand" href="index.html"><span>إحداثيات</span><b>◎</b></a>
-    <div class="footer-links">
-      <a href="#about">عن إحداثيات</a>
-      <a href="admin.html">تسجيل الفريق</a>
-      <a href="#" data-open-contact>اتصل بنا</a>
-      <a href="#latest">خريطة الموقع</a>
-    </div>
-    <small>© <span id="yearNow"></span> إحداثيات - جميع الحقوق محفوظة</small>
-  </footer>
-
-  <button class="whatsapp-float" type="button" data-open-contact aria-label="التواصل مع إحداثيات عبر واتساب">◉</button>
-
-  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
-    <section class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
-      <header class="modal-header"><h2 id="contactTitle">اتصل بنا</h2><button type="button" class="modal-close" data-close-contact aria-label="إغلاق">×</button></header>
-      <div class="modal-content">
-        <p>للتواصل مع مؤسسة منصة إحداثيات، اختاري وسيلة التواصل المناسبة:</p>
-        <a class="contact-option whatsapp-option" href="https://wa.me/201143289559" target="_blank" rel="noopener">◉ التواصل عبر واتساب<br><strong>01143289559</strong></a>
-        <a class="contact-option email-option" href="mailto:ehdathiyat.media@gmail.com">✉ أرسل لنا بريدًا إلكترونيًا<br><strong>ehdathiyat.media@gmail.com</strong></a>
-        <div class="modal-signoff">مع تحيات<br><strong>مؤسسة منصة إحداثيات</strong></div>
-      </div>
-    </section>
-  </div>
-
-  <div class="modal-backdrop" id="articleModal" aria-hidden="true">
-    <section class="article-modal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
-      <header class="modal-header"><h2 id="articleModalTitle">إحداثيات</h2><button type="button" class="modal-close" data-close-article aria-label="إغلاق">×</button></header>
-      <div class="article-modal-content" id="articleModalContent"></div>
-    </section>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+<div class="top"><span>◷ إحداثيات | منصة صحفية مستقلة</span><span>بحث　⌕　　تابعونا</span></div>
+<header class="mast">
+  <div class="brand"><div class="globe">⊕</div><div><h1>إحداثيات</h1><p>نحو قراءة أعمق للعالم</p></div></div>
+  <div class="mast-note">EHDATHIYAT<br>JOURNALISM • KNOWLEDGE • PERSPECTIVE</div>
+</header>
+<nav>
+  <a class="active" href="#home">الرئيسية</a><a href="#politics">السياسة والشؤون الدولية</a><a href="#economy">الاقتصاد والأسواق</a><a href="#business">المال والأعمال</a><a href="#society">المجتمع</a><a href="#culture">الثقافة والفنون</a><a href="#technology">التكنولوجيا والابتكار</a><a href="#reports">تقارير وتحقيقات</a><a href="#about">عن إحداثيات</a><a href="admin.html">دخول الفريق</a>
+</nav>
+<div class="ticker"><b>آخر الأخبار</b><span id="tickerText">أهلًا بكم في إحداثيات — نحو قراءة أعمق للعالم.</span></div>
+<main id="home" class="wrap">
+<section class="hero"><div class="hero-copy"><span class="tag">تحليل خاص</span><h2>العالم في مرحلة جديدة.. إلى أين تتجه التحولات الدولية؟</h2><p>من التنافس على النفوذ إلى إعادة رسم التحالفات، قراءة في ملامح النظام العالمي المتغير.</p><a class="outline" href="#reports">اقرأ المزيد ←</a></div></section>
+<section>
+ <div class="heading"><h2>أبرز الأخبار</h2><i></i><span id="liveStatus">المحتوى المنشور من إحداثيات</span></div>
+ <div class="layout">
+  <aside class="panel data"><h3>أرقام وبيانات　▥</h3><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" alt="العالم والبيانات"><p>العالم بالأرقام.. مؤشرات واتجاهات ترسم ملامح المستقبل.</p><a class="panel-link" href="#reports">استكشف المزيد ←</a></aside>
+  <div class="center"><div class="cards" id="articleCards">
+   <article class="card"><div class="photo"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=650&q=80" alt="الشؤون الدولية"><span class="category">السياسة</span></div><div class="card-body"><h3>تحولات المشهد الدولي وإعادة تشكيل موازين القوى</h3><p>قراءة في العلاقات الدولية وتغير التحالفات.</p><div class="date">ملف الشؤون الدولية</div></div></article>
+   <article class="card"><div class="photo"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=650&q=80" alt="الاقتصاد"><span class="category">الاقتصاد</span></div><div class="card-body"><h3>الأسواق العالمية بين التقلبات والفرص الاقتصادية</h3><p>مؤشرات الاقتصاد وتأثيرها على حركة الأسواق.</p><div class="date">اقتصاد وأسواق</div></div></article>
+   <article class="card"><div class="photo"><img src="https://images.unsplash.com/photo-1489493585363-d69421e0edd3?auto=format&fit=crop&w=650&q=80" alt="المجتمع"><span class="category">المجتمع</span></div><div class="card-body"><h3>قضايا المجتمع والتحولات التي تصنع المستقبل</h3><p>قراءات في التغيرات الاجتماعية والإنسانية.</p><div class="date">مجتمع وقضايا</div></div></article>
+  </div></div>
+  <aside class="panel opinion-panel"><h3>مقالات رأي　✒</h3><div class="opinions" id="opinionList"><div class="opinion"><b>ميار شرف الدين</b><p>قراءات في السياسة والاقتصاد والتحولات العالمية.</p></div><div class="opinion"><b>مساحة للكتاب</b><p>وجهات نظر وتحليلات في القضايا المعاصرة.</p></div><div class="opinion"><b>رؤى متعددة</b><p>أفكار ونقاشات تتجاوز العناوين.</p></div></div></aside>
+ </div>
+</section>
+<section id="team"><div class="heading"><h2>الصحفيون والمحللون</h2><i></i></div><div class="info-grid" id="authorCards"><div class="info"><h3>ميار شرف الدين</h3><p>صحفية وكاتبة ومؤسسة منصة إحداثيات.</p></div><div class="info"><h3>انضم إلى فريق إحداثيات</h3><p>تُضاف ملفات الصحفيين والمحللين من لوحة الإدارة بعد تفعيل قاعدة البيانات.</p></div></div></section>
+<section id="books"><div class="heading"><h2>مكتبة إحداثيات</h2><i></i></div><div class="info-grid" id="bookCards"><div class="info"><h3>المكتبة الصحفية والمعرفية</h3><p>مساحة لعرض الكتب والإصدارات ومراجعاتها، تُدار من لوحة الإدارة.</p></div></div></section>
+<section class="about-band" id="about">
+ <div><h2>عن إحداثيات</h2>
+ <p>إحداثيات منصة صحفية مستقلة، تُعنى بتغطية وتحليل القضايا والأحداث والتحولات التي تشكل عالمنا المعاصر، عبر مجموعة متنوعة من المجالات، تشمل السياسة والاقتصاد والمال والأعمال والشؤون الدولية والثقافة والمجتمع والتكنولوجيا.</p>
+ <p>تنطلق المنصة من رؤية صحفية تتجاوز مجرد نقل الأحداث إلى فهم أبعادها وسياقاتها، وربط تطوراتها ببعضها البعض، واستكشاف تأثيراتها وانعكاساتها على المستويين المحلي والدولي.</p>
+ <p>تقدم إحداثيات الأخبار والتقارير والتحقيقات والحوارات والقراءات التحليلية، مع الاهتمام بالبحث والتوثيق وتعدد وجهات النظر، بهدف تقديم محتوى صحفي يضع القارئ أمام صورة أكثر اكتمالًا وعمقًا لما يحدث حوله.</p></div>
+ <div class="founder"><h3>ميار شرف الدين</h3><p><b>صحفية وكاتبة ومؤسسة منصة إحداثيات.</b></p><p>تهتم بالصحافة والإعلام والشؤون الدولية، وتتناول في كتاباتها القضايا السياسية والاقتصادية والاجتماعية والثقافية، مع اهتمام بفهم التحولات العالمية وتحليل الأحداث في سياقاتها المختلفة.</p></div>
+</section>
+<section><div class="heading"><h2>رؤيتنا ورسالتنا</h2><i></i></div><div class="info-grid">
+ <div class="info"><h3>رؤيتنا</h3><p>أن تكون إحداثيات منصة صحفية مستقلة ومتعددة المجالات، تقدم معرفة موثوقة وقراءات معمقة، وتربط بين الأحداث والاتجاهات، وتمنح القارئ أدوات أفضل لفهم عالم سريع التغير.</p></div>
+ <div class="info"><h3>رسالتنا</h3><p>تقديم صحافة تتجاوز الخبر إلى المعرفة، والرصد إلى الفهم، والعناوين إلى ما وراءها.</p></div>
+ <div class="info"><h3>منهجنا</h3><p>البحث والتوثيق وتعدد وجهات النظر وربط الأحداث بسياقاتها.</p></div>
+</div></section>
+</main>
+<footer><div class="foot"><div><strong>إحداثيات</strong><div style="color:#e8c98e;font-size:12px">نحو قراءة أعمق للعالم</div></div><div class="footlinks"><a href="#about">عن المنصة</a><a href="#team">الصحفيون والمحللون</a><a href="#books">مكتبة إحداثيات</a><a href="admin.html">دخول الفريق</a></div></div><div class="copy">© 2026 إحداثيات. جميع الحقوق محفوظة — ميار شرف الدين</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(async function(){
+ const cfg=window.EHDATHIYAT_CONFIG||{};
+ if(!cfg.url||!cfg.anonKey||cfg.url.includes("YOUR_PROJECT")||cfg.anonKey.includes("YOUR_SUPABASE"))return;
+ const client=window.supabase.createClient(cfg.url,cfg.anonKey);
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const {data:articles}=await client.from("articles").select("id,title,summary,category,image_url,created_at,author_name").eq("status","published").order("created_at",{ascending:false}).limit(9);
+ if(articles?.length){
+  document.getElementById("articleCards").innerHTML=articles.map(a=>`<article class="card"><div class="photo">${a.image_url?`<img src="${esc(a.image_url)}" alt="">`:""}<span class="category">${esc(a.category)}</span></div><div class="card-body"><h3>${esc(a.title)}</h3><p>${esc(a.summary||"")}</p><div class="date">${esc(a.author_name||"إحداثيات")} · ${new Date(a.created_at).toLocaleDateString("ar-EG")}</div></div></article>`).join("");
+ }
+ const {data:authors}=await client.from("authors").select("id,name,bio,specialty,avatar_url").eq("is_active",true).order("name").limit(9);
+ if(authors?.length)document.getElementById("authorCards").innerHTML=authors.map(a=>`<div class="info">${a.avatar_url?`<img src="${esc(a.avatar_url)}" alt="" style="width:74px;height:74px;border-radius:50%;object-fit:cover;margin-bottom:10px">`:""}<h3>${esc(a.name)}</h3><p>${esc(a.specialty||"")}${a.bio?" — "+esc(a.bio):""}</p></div>`).join("");
+ const {data:books}=await client.from("books").select("id,title,author,description,cover_url,link_url").eq("status","published").order("created_at",{ascending:false}).limit(9);
+ if(books?.length)document.getElementById("bookCards").innerHTML=books.map(b=>`<div class="info">${b.cover_url?`<img src="${esc(b.cover_url)}" alt="" style="width:100%;height:160px;object-fit:cover;margin-bottom:10px">`:""}<h3>${esc(b.title)}</h3><p>${esc(b.author||"")}</p><p>${esc(b.description||"")}</p>${b.link_url?`<a class="panel-link" href="${esc(b.link_url)}" target="_blank" rel="noopener">تفاصيل الكتاب ←</a>`:""}</div>`).join("");
+ document.getElementById("liveStatus").textContent="آخر المحتوى المنشور";
+})().catch(()=>{});
+</script>
 </body>
 </html>
