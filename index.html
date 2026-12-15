@@ -1,95 +1,322 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إحداثيات | نحو قراءة أعمق للعالم</title>
-<meta name="description" content="منصة إحداثيات الصحفية المستقلة: أخبار وتقارير وتحليلات في السياسة والاقتصاد والمجتمع والثقافة والتكنولوجيا.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#06182a;--navy2:#102c47;--gold:#d6ad68;--cream:#f2eee6;--ink:#14263a;--muted:#6b7785}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Cairo,Arial,sans-serif;line-height:1.8}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1500px,96%);margin:auto}
-.top{background:#03111e;color:#e9e9e9;padding:6px 3%;display:flex;justify-content:space-between;gap:12px;font-size:12px}
-.mast{position:relative;overflow:hidden;min-height:150px;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;color:white;background:radial-gradient(ellipse at 22% 40%,#d6ad6830,transparent 42%),linear-gradient(110deg,#041322,#10304d 60%,#06182a);border-bottom:2px solid var(--gold)}
-.mast:before{content:"";position:absolute;inset:0;opacity:.28;background-image:radial-gradient(circle,#e7c88e 1px,transparent 1.7px);background-size:8px 8px;mask-image:radial-gradient(ellipse at 22% 48%,#000,transparent 65%)}
-.brand{display:flex;align-items:center;gap:18px;position:relative}.globe{width:94px;height:94px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:52px;position:relative}.globe:before,.globe:after{content:"";position:absolute;border:1px solid var(--gold);border-radius:50%;inset:10px 28px}.globe:after{inset:28px 10px}.brand h1{font-size:clamp(40px,6vw,68px);line-height:1.15;margin:0;font-weight:800}.brand p{margin:5px 0 0;color:#f0cc8b;font-size:16px;font-weight:700}.mast-note{position:relative;color:#e5c58a;letter-spacing:2px;text-align:left;font-size:12px}
-nav{background:#081a2b;color:white;display:flex;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #31465a}nav a{padding:12px 15px;border-left:1px solid #ffffff18;font-size:13px}nav a:hover,nav a.active{background:var(--gold);color:#102238}
-.ticker{display:flex;align-items:center;background:#e4dfd5;min-height:42px;font-size:13px}.ticker b{background:var(--gold);padding:8px 18px;white-space:nowrap}.ticker span{padding:8px 16px}
-.hero{min-height:390px;color:white;display:flex;align-items:center;background:linear-gradient(90deg,#06182a00 0%,#06182ae8 53%,#06182a 100%),url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1900&q=85') center/cover}
-.hero-copy{width:min(620px,58%);padding:48px 5%}.tag{display:inline-block;background:var(--gold);color:#12243a;font-size:12px;font-weight:800;padding:3px 13px}.hero h2{font-size:clamp(27px,3.4vw,43px);line-height:1.5;margin:12px 0}.hero p{color:#e0e7ef;margin:0}.outline{display:inline-block;border:1px solid var(--gold);color:#f0ce91;border-radius:24px;padding:6px 22px;margin-top:18px;font-size:13px}
-section{padding:30px 0}.heading{display:flex;align-items:center;gap:14px;margin-bottom:17px}.heading h2{font-size:22px;margin:0;white-space:nowrap}.heading i{height:2px;background:var(--gold);flex:1}
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 250px;gap:16px;align-items:start}
-.panel{background:var(--navy);color:white;border:1px solid #b8965d;overflow:hidden}.panel h3{color:#edc987;text-align:center;margin:0;padding:10px;border-bottom:1px solid #b8965d;font-size:18px}.data img{height:145px;object-fit:cover}.data p{padding:10px 13px;font-size:13px;text-align:center;margin:0}.panel-link{display:block;text-align:center;color:#f0cc8b;padding:8px;font-size:12px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid #e2dacc;box-shadow:0 3px 12px #10243a10;overflow:hidden}.card .photo{height:155px;position:relative;overflow:hidden;background:#19344d}.card img{width:100%;height:100%;object-fit:cover;transition:.3s}.card:hover img{transform:scale(1.04)}.category{position:absolute;bottom:8px;right:8px;background:#e9c887;padding:2px 10px;font-size:11px;font-weight:800}.card-body{padding:12px}.card h3{font-size:14px;line-height:1.8;margin:0 0 6px}.card p{font-size:12px;color:var(--muted);margin:0}.date{font-size:11px;color:#7a8490;margin-top:8px}
-.opinions{padding:0 13px}.opinion{padding:13px 0;border-bottom:1px dashed #718094}.opinion:last-child{border:0}.opinion b{color:#edc987;font-size:13px}.opinion p{margin:3px 0 0;font-size:12px;color:#e0e6ed}
-.about-band{background:linear-gradient(100deg,#06182af5,#102c47ed),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85') center/cover;color:white;padding:38px 6%;display:grid;grid-template-columns:1.5fr 1fr;gap:35px;border-block:4px solid var(--gold)}
-.about-band h2{color:#edc987;margin:0 0 10px;font-size:25px}.about-band p{font-size:13px;color:#e3e9ef;line-height:2.1;margin:6px 0}.founder{border-right:2px solid var(--gold);padding:8px 24px}.founder h3{color:#edc987;font-size:23px;margin:0}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.info{background:white;padding:20px;border-top:3px solid var(--gold)}.info h3{margin:0 0 8px;color:var(--navy)}.info p{margin:0;color:#586575;font-size:13px;line-height:2}
-footer{background:#031321;color:white;padding:25px 5%}footer .foot{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.foot strong{font-size:25px;color:#edc987}.footlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}.copy{text-align:center;border-top:1px solid #ffffff24;margin-top:18px;padding-top:12px;color:#bbc5cf;font-size:11px}
-#liveStatus{font-size:11px;color:#aebdca}
-@media(max-width:1000px){.layout{grid-template-columns:1fr 1fr}.center{grid-column:1/-1;grid-row:1}.cards{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){.top{font-size:10px}.mast{min-height:115px;padding:15px 4%}.globe{width:62px;height:62px;font-size:34px}.globe:before{inset:7px 18px}.globe:after{inset:18px 7px}.brand{gap:10px}.brand h1{font-size:38px}.brand p{font-size:11px}.mast-note{display:none}nav{justify-content:flex-start;flex-wrap:nowrap;overflow:auto}nav a{white-space:nowrap;font-size:11px;padding:9px 12px}.ticker{font-size:11px;overflow:hidden}.ticker span{white-space:nowrap}.hero{min-height:340px;background-position:center}.hero-copy{width:100%;padding:35px 6%;background:#06182a99}.hero h2{font-size:26px}.layout{grid-template-columns:1fr}.center{grid-column:auto;grid-row:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card .photo{height:120px}.card h3{font-size:12px}.about-band{grid-template-columns:1fr;padding:28px 7%;gap:10px}.founder{border-right:0;border-top:1px solid var(--gold);padding:16px 0 0}.info-grid{grid-template-columns:1fr}.data{order:2}.opinion-panel{order:3}.foot{flex-direction:column;text-align:center}.footlinks{justify-content:center}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06172d">
+  <meta name="description" content="إحداثيات منصة صحفية مستقلة تقدم تغطية وتحليلاً للقضايا والتحولات التي تشكل عالمنا المعاصر.">
+  <title>إحداثيات | منصة صحفية مستقلة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#06172d;--navy2:#0a2341;--gold:#eab64f;--gold2:#ffd37a;--cream:#f4efe4;--ink:#17243a;--muted:#aeb9c8;--line:rgba(234,182,79,.45)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"Cairo",sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .top{background:#031126;color:#fff;padding:9px 3.2%;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;flex-wrap:wrap}
+    .top-right,.top-left{display:flex;align-items:center;gap:18px}
+    .top a:hover{color:var(--gold2)}
+    .masthead{min-height:145px;padding:20px 4%;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#fff;background:radial-gradient(ellipse at 18% 30%,rgba(28,78,125,.55),transparent 40%),radial-gradient(ellipse at 55% 0%,rgba(219,160,63,.18),transparent 35%),linear-gradient(110deg,#06172d,#081d37 55%,#031126);border-bottom:2px solid var(--gold)}
+    .brand{display:flex;align-items:center;gap:16px}
+    .brand-mark{width:82px;height:82px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:47px;position:relative;box-shadow:0 0 25px #dca64233}
+    .brand-mark:before,.brand-mark:after{content:"";position:absolute;background:var(--gold);opacity:.8}
+    .brand-mark:before{width:110%;height:1px}.brand-mark:after{height:110%;width:1px}
+    .brand-name{font-size:clamp(34px,5vw,58px);font-weight:900;line-height:1.15}
+    .brand-tag{color:var(--gold2);font-size:17px;font-weight:700}
+    .map-ornament{color:#d8b46c;letter-spacing:7px;line-height:1.8;text-align:left;font-size:12px;opacity:.8}
+    nav{background:#07182d;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
+    nav a,nav button{padding:13px 17px;border:0;border-left:1px solid #ffffff17;background:none;color:#fff;font-weight:700;font-size:13px}
+    nav a:hover,nav button:hover,nav a.active{background:var(--gold);color:#15243a}
+    .contact-nav{background:var(--gold);color:#142238;border-radius:0 0 10px 10px}
+    .ticker{display:flex;align-items:center;gap:14px;padding:10px 3%;background:#eee5d4;color:#14243a;border-bottom:1px solid #d5c5a5;font-size:13px;font-weight:700}
+    .ticker strong{color:#a76b12;white-space:nowrap}
+    .ticker span{font-weight:500}
+    .hero{margin:16px auto;max-width:1500px;min-height:270px;border-radius:7px;overflow:hidden;position:relative;display:flex;align-items:center;padding:35px 7%;color:#fff;background:linear-gradient(90deg,rgba(4,17,36,.12),rgba(4,17,36,.97)),url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=80");background-color:#09213e;background-size:cover;background-position:center}
+    .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8% 50%,#1f5b8b88,transparent 36%),linear-gradient(90deg,transparent,#06172d 75%);pointer-events:none}
+    .hero-copy{position:relative;max-width:590px;margin-right:auto;text-align:right}
+    .eyebrow{display:inline-block;border:1px solid var(--gold);color:var(--gold2);padding:4px 13px;border-radius:30px;font-size:12px;font-weight:700}
+    .hero h1{font-size:clamp(25px,4vw,43px);line-height:1.35;margin:12px 0}
+    .hero p{color:#e5e9ef;margin:0 0 18px}
+    .gold-btn{display:inline-block;background:linear-gradient(120deg,var(--gold2),#e2a638);color:#15243a;padding:9px 22px;border:0;border-radius:25px;font-weight:800}
+    .gold-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+    .layout{max-width:1500px;margin:16px auto;padding:0 18px;display:grid;grid-template-columns: minmax(0,1fr) 285px 285px;gap:18px;align-items:start}
+    .panel{background:var(--navy);color:#fff;border-radius:9px;overflow:hidden;border:1px solid #d6b66f55;box-shadow:0 5px 16px #07182d14}
+    .panel-head{padding:11px 15px;text-align:center;color:var(--gold2);font-weight:900;font-size:19px;border-bottom:1px solid var(--line)}
+    .panel-body{padding:16px}
+    .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .stat{padding:12px 5px;text-align:center;border:1px solid #ffffff18;border-radius:7px}
+    .stat b{display:block;color:var(--gold2);font-size:24px}
+    .stat span{font-size:11px;color:#d4dce6}
+    .main-content{min-width:0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold);padding:0 3px 8px;margin:0 0 14px;color:#13243c;font-size:20px}
+    .section-title a{font-size:12px;color:#916116}
+    .article-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .article-card{background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e6ddcc;box-shadow:0 3px 12px #17243a0d;display:flex;flex-direction:column}
+    .article-image{height:145px;background:linear-gradient(135deg,#102b4b,#1b4264);display:grid;place-items:center;color:#e8bc67;font-size:35px}
+    .article-image img{width:100%;height:100%;object-fit:cover}
+    .article-info{padding:12px}
+    .article-info small{color:#986a20;font-weight:700}
+    .article-info h3{font-size:15px;line-height:1.6;margin:6px 0}
+    .article-info p{font-size:12px;color:#687487;line-height:1.7;margin:0 0 9px}
+    .read-link{color:#9b6b1c;font-size:12px;font-weight:800}
+    .empty{color:#c6d0dc;text-align:center;padding:28px 10px;font-size:13px}
+    .opinion-item{padding:11px 0;border-bottom:1px solid #ffffff20}
+    .opinion-item:last-child{border:0}
+    .opinion-item h3{font-size:13px;line-height:1.6;margin:0 0 5px}
+    .opinion-item small{font-size:11px;color:#e6bd70}
+    .about{max-width:1500px;margin:24px auto 0;padding:24px 4%;background:linear-gradient(110deg,#06172d,#0b2a4b);color:#fff;border-top:4px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .about h2{color:var(--gold2);margin:0 0 8px;font-size:25px}
+    .about p{max-width:800px;line-height:1.9;color:#e2e8f0;margin:0}
+    .founder{min-width:220px;border-right:2px solid var(--gold);padding-right:20px}
+    .founder strong{display:block;color:var(--gold2);font-size:20px}
+    .founder span{font-size:13px;color:#e4e9ef}
+    footer{background:#031126;color:#fff;border-top:3px solid var(--gold);padding:22px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px}
+    footer .footer-brand{font-size:24px;font-weight:900;color:#fff}
+    footer a{margin:0 7px;color:#e8c477}
+    .floating-contact{position:fixed;bottom:18px;left:18px;z-index:20;background:#1aaf62;color:white;border:2px solid #fff;border-radius:50%;width:55px;height:55px;font-size:26px;box-shadow:0 5px 18px #0004}
+    .modal-backdrop{display:none;position:fixed;inset:0;background:#020b18bb;z-index:50;align-items:center;justify-content:center;padding:18px}
+    .modal-backdrop.show{display:flex}
+    .modal{width:min(440px,100%);background:var(--cream);border-radius:13px;overflow:hidden;box-shadow:0 15px 50px #0007}
+    .modal-head{background:var(--navy);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:900}
+    .close{border:0;background:none;color:#fff;font-size:26px}
+    .modal-body{padding:22px;text-align:center}
+    .modal-body p{margin:0 0 15px;font-weight:700}
+    .contact-option{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 10px;border-radius:8px;color:#fff;font-weight:800;margin:10px 0}
+    .whatsapp{background:#159d58}.email{background:#0757a5}
+    .modal-note{border-top:1px solid #d5c6a9;padding-top:12px;margin-top:14px;font-size:12px}
+    .search-box{display:flex;gap:7px;margin:10px 0 16px}
+    .search-box input{width:100%;min-width:0;border:1px solid #d7c8aa;border-radius:20px;padding:8px 13px;background:#fff}
+    .search-box button{border:0;border-radius:20px;background:var(--gold);padding:7px 14px;font-weight:800}
+    .article-modal-body{max-height:65vh;overflow:auto;text-align:right;line-height:2}
+    .article-modal-body h2{color:#122844}
+    @media(max-width:1000px){.layout{grid-template-columns:1fr 250px}.main-content{grid-column:1/-1;grid-row:1}.layout .stats-panel{grid-column:1}.layout .opinion-panel{grid-column:2}.hero{margin:12px}.about{margin-top:18px}}
+    @media(max-width:650px){.top{justify-content:center}.top-left{display:none}.masthead{min-height:115px;padding:15px}.brand-mark{width:60px;height:60px;font-size:34px}.brand-name{font-size:36px}.brand-tag{font-size:12px}.map-ornament{display:none}nav a,nav button{padding:10px 11px;font-size:11px}.ticker{font-size:11px}.hero{min-height:220px;padding:20px;margin:10px}.hero-copy{max-width:100%}.layout{display:flex;flex-direction:column;padding:0 10px}.main-content{order:1;width:100%}.stats-panel{order:2;width:100%}.opinion-panel{order:3;width:100%}.article-grid{grid-template-columns:1fr 1fr}.article-image{height:110px}.article-info h3{font-size:12px}.about{display:block;padding:22px 17px}.founder{border-right:0;border-top:1px solid var(--gold);padding:13px 0 0;margin-top:14px}.section-title{font-size:17px}footer{justify-content:center;text-align:center}}
+  </style>
 </head>
 <body>
-<div class="top"><span>◷ إحداثيات | منصة صحفية مستقلة</span><span>بحث　⌕　　تابعونا</span></div>
-<header class="mast">
-  <div class="brand"><div class="globe">⊕</div><div><h1>إحداثيات</h1><p>نحو قراءة أعمق للعالم</p></div></div>
-  <div class="mast-note">EHDATHIYAT<br>JOURNALISM • KNOWLEDGE • PERSPECTIVE</div>
-</header>
-<nav>
-  <a class="active" href="#home">الرئيسية</a><a href="#politics">السياسة والشؤون الدولية</a><a href="#economy">الاقتصاد والأسواق</a><a href="#business">المال والأعمال</a><a href="#society">المجتمع</a><a href="#culture">الثقافة والفنون</a><a href="#technology">التكنولوجيا والابتكار</a><a href="#reports">تقارير وتحقيقات</a><a href="#about">عن إحداثيات</a><a href="admin.html">دخول الفريق</a>
-</nav>
-<div class="ticker"><b>آخر الأخبار</b><span id="tickerText">أهلًا بكم في إحداثيات — نحو قراءة أعمق للعالم.</span></div>
-<main id="home" class="wrap">
-<section class="hero"><div class="hero-copy"><span class="tag">تحليل خاص</span><h2>العالم في مرحلة جديدة.. إلى أين تتجه التحولات الدولية؟</h2><p>من التنافس على النفوذ إلى إعادة رسم التحالفات، قراءة في ملامح النظام العالمي المتغير.</p><a class="outline" href="#reports">اقرأ المزيد ←</a></div></section>
-<section>
- <div class="heading"><h2>أبرز الأخبار</h2><i></i><span id="liveStatus">المحتوى المنشور من إحداثيات</span></div>
- <div class="layout">
-  <aside class="panel data"><h3>أرقام وبيانات　▥</h3><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" alt="العالم والبيانات"><p>العالم بالأرقام.. مؤشرات واتجاهات ترسم ملامح المستقبل.</p><a class="panel-link" href="#reports">استكشف المزيد ←</a></aside>
-  <div class="center"><div class="cards" id="articleCards">
-   <article class="card"><div class="photo"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=650&q=80" alt="الشؤون الدولية"><span class="category">السياسة</span></div><div class="card-body"><h3>تحولات المشهد الدولي وإعادة تشكيل موازين القوى</h3><p>قراءة في العلاقات الدولية وتغير التحالفات.</p><div class="date">ملف الشؤون الدولية</div></div></article>
-   <article class="card"><div class="photo"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=650&q=80" alt="الاقتصاد"><span class="category">الاقتصاد</span></div><div class="card-body"><h3>الأسواق العالمية بين التقلبات والفرص الاقتصادية</h3><p>مؤشرات الاقتصاد وتأثيرها على حركة الأسواق.</p><div class="date">اقتصاد وأسواق</div></div></article>
-   <article class="card"><div class="photo"><img src="https://images.unsplash.com/photo-1489493585363-d69421e0edd3?auto=format&fit=crop&w=650&q=80" alt="المجتمع"><span class="category">المجتمع</span></div><div class="card-body"><h3>قضايا المجتمع والتحولات التي تصنع المستقبل</h3><p>قراءات في التغيرات الاجتماعية والإنسانية.</p><div class="date">مجتمع وقضايا</div></div></article>
-  </div></div>
-  <aside class="panel opinion-panel"><h3>مقالات رأي　✒</h3><div class="opinions" id="opinionList"><div class="opinion"><b>ميار شرف الدين</b><p>قراءات في السياسة والاقتصاد والتحولات العالمية.</p></div><div class="opinion"><b>مساحة للكتاب</b><p>وجهات نظر وتحليلات في القضايا المعاصرة.</p></div><div class="opinion"><b>رؤى متعددة</b><p>أفكار ونقاشات تتجاوز العناوين.</p></div></div></aside>
- </div>
-</section>
-<section id="team"><div class="heading"><h2>الصحفيون والمحللون</h2><i></i></div><div class="info-grid" id="authorCards"><div class="info"><h3>ميار شرف الدين</h3><p>صحفية وكاتبة ومؤسسة منصة إحداثيات.</p></div><div class="info"><h3>انضم إلى فريق إحداثيات</h3><p>تُضاف ملفات الصحفيين والمحللين من لوحة الإدارة بعد تفعيل قاعدة البيانات.</p></div></div></section>
-<section id="books"><div class="heading"><h2>مكتبة إحداثيات</h2><i></i></div><div class="info-grid" id="bookCards"><div class="info"><h3>المكتبة الصحفية والمعرفية</h3><p>مساحة لعرض الكتب والإصدارات ومراجعاتها، تُدار من لوحة الإدارة.</p></div></div></section>
-<section class="about-band" id="about">
- <div><h2>عن إحداثيات</h2>
- <p>إحداثيات منصة صحفية مستقلة، تُعنى بتغطية وتحليل القضايا والأحداث والتحولات التي تشكل عالمنا المعاصر، عبر مجموعة متنوعة من المجالات، تشمل السياسة والاقتصاد والمال والأعمال والشؤون الدولية والثقافة والمجتمع والتكنولوجيا.</p>
- <p>تنطلق المنصة من رؤية صحفية تتجاوز مجرد نقل الأحداث إلى فهم أبعادها وسياقاتها، وربط تطوراتها ببعضها البعض، واستكشاف تأثيراتها وانعكاساتها على المستويين المحلي والدولي.</p>
- <p>تقدم إحداثيات الأخبار والتقارير والتحقيقات والحوارات والقراءات التحليلية، مع الاهتمام بالبحث والتوثيق وتعدد وجهات النظر، بهدف تقديم محتوى صحفي يضع القارئ أمام صورة أكثر اكتمالًا وعمقًا لما يحدث حوله.</p></div>
- <div class="founder"><h3>ميار شرف الدين</h3><p><b>صحفية وكاتبة ومؤسسة منصة إحداثيات.</b></p><p>تهتم بالصحافة والإعلام والشؤون الدولية، وتتناول في كتاباتها القضايا السياسية والاقتصادية والاجتماعية والثقافية، مع اهتمام بفهم التحولات العالمية وتحليل الأحداث في سياقاتها المختلفة.</p></div>
-</section>
-<section><div class="heading"><h2>رؤيتنا ورسالتنا</h2><i></i></div><div class="info-grid">
- <div class="info"><h3>رؤيتنا</h3><p>أن تكون إحداثيات منصة صحفية مستقلة ومتعددة المجالات، تقدم معرفة موثوقة وقراءات معمقة، وتربط بين الأحداث والاتجاهات، وتمنح القارئ أدوات أفضل لفهم عالم سريع التغير.</p></div>
- <div class="info"><h3>رسالتنا</h3><p>تقديم صحافة تتجاوز الخبر إلى المعرفة، والرصد إلى الفهم، والعناوين إلى ما وراءها.</p></div>
- <div class="info"><h3>منهجنا</h3><p>البحث والتوثيق وتعدد وجهات النظر وربط الأحداث بسياقاتها.</p></div>
-</div></section>
-</main>
-<footer><div class="foot"><div><strong>إحداثيات</strong><div style="color:#e8c98e;font-size:12px">نحو قراءة أعمق للعالم</div></div><div class="footlinks"><a href="#about">عن المنصة</a><a href="#team">الصحفيون والمحللون</a><a href="#books">مكتبة إحداثيات</a><a href="admin.html">دخول الفريق</a></div></div><div class="copy">© 2026 إحداثيات. جميع الحقوق محفوظة — ميار شرف الدين</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script>
-(async function(){
- const cfg=window.EHDATHIYAT_CONFIG||{};
- if(!cfg.url||!cfg.anonKey||cfg.url.includes("YOUR_PROJECT")||cfg.anonKey.includes("YOUR_SUPABASE"))return;
- const client=window.supabase.createClient(cfg.url,cfg.anonKey);
- const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const {data:articles}=await client.from("articles").select("id,title,summary,category,image_url,created_at,author_name").eq("status","published").order("created_at",{ascending:false}).limit(9);
- if(articles?.length){
-  document.getElementById("articleCards").innerHTML=articles.map(a=>`<article class="card"><div class="photo">${a.image_url?`<img src="${esc(a.image_url)}" alt="">`:""}<span class="category">${esc(a.category)}</span></div><div class="card-body"><h3>${esc(a.title)}</h3><p>${esc(a.summary||"")}</p><div class="date">${esc(a.author_name||"إحداثيات")} · ${new Date(a.created_at).toLocaleDateString("ar-EG")}</div></div></article>`).join("");
- }
- const {data:authors}=await client.from("authors").select("id,name,bio,specialty,avatar_url").eq("is_active",true).order("name").limit(9);
- if(authors?.length)document.getElementById("authorCards").innerHTML=authors.map(a=>`<div class="info">${a.avatar_url?`<img src="${esc(a.avatar_url)}" alt="" style="width:74px;height:74px;border-radius:50%;object-fit:cover;margin-bottom:10px">`:""}<h3>${esc(a.name)}</h3><p>${esc(a.specialty||"")}${a.bio?" — "+esc(a.bio):""}</p></div>`).join("");
- const {data:books}=await client.from("books").select("id,title,author,description,cover_url,link_url").eq("status","published").order("created_at",{ascending:false}).limit(9);
- if(books?.length)document.getElementById("bookCards").innerHTML=books.map(b=>`<div class="info">${b.cover_url?`<img src="${esc(b.cover_url)}" alt="" style="width:100%;height:160px;object-fit:cover;margin-bottom:10px">`:""}<h3>${esc(b.title)}</h3><p>${esc(b.author||"")}</p><p>${esc(b.description||"")}</p>${b.link_url?`<a class="panel-link" href="${esc(b.link_url)}" target="_blank" rel="noopener">تفاصيل الكتاب ←</a>`:""}</div>`).join("");
- document.getElementById("liveStatus").textContent="آخر المحتوى المنشور";
-})().catch(()=>{});
-</script>
+  <div class="top">
+    <div class="top-right"><span id="todayDate">📅</span><span>إحداثيات | منصة صحفية مستقلة</span></div>
+    <div class="top-left"><a href="admin.html">تسجيل الفريق</a><a href="#about">عن إحداثيات</a><button onclick="openContact()" style="border:0;background:none;color:#fff">اتصل بنا</button></div>
+  </div>
+
+  <header class="masthead">
+    <div class="map-ornament">✦　·　✧　·　✦　·　✧　·　✦<br>خريطة العالم　◎　إحداثيات</div>
+    <div class="brand">
+      <div>
+        <div class="brand-name">إحداثيات</div>
+        <div class="brand-tag">نحو قراءة أعمق للعالم</div>
+      </div>
+      <div class="brand-mark" aria-hidden="true">◎</div>
+    </div>
+  </header>
+
+  <nav aria-label="القائمة الرئيسية">
+    <a class="active" href="index.html">الرئيسية</a>
+    <a href="#latest">آخر الأخبار</a>
+    <a href="#opinions">التحليلات والرأي</a>
+    <a href="#stats">أرقام وبيانات</a>
+    <a href="#about">عن إحداثيات</a>
+    <a href="admin.html">تسجيل الفريق</a>
+    <button class="contact-nav" onclick="openContact()">✉ اتصل بنا</button>
+  </nav>
+
+  <div class="ticker"><strong>إحداثيات | آخر المستجدات</strong><span>تابع التغطيات والتحليلات المنشورة عبر أقسام المنصة.</span></div>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">منصة صحفية مستقلة</span>
+      <h1>نقرأ الأحداث في سياقها.. ونبحث في أبعادها</h1>
+      <p>السياسة والاقتصاد والمجتمع والثقافة والتكنولوجيا، في مساحة واحدة للمعرفة والتحليل.</p>
+      <a class="gold-btn" href="#latest">استكشف المنصة ←</a>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="main-content" id="latest">
+      <div class="section-title"><span>آخر المنشورات</span><a href="#categories">استكشف الأقسام ←</a></div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ابحث في الأخبار والتحليلات..." aria-label="ابحث في المنشورات">
+        <button onclick="searchArticles()">بحث</button>
+      </div>
+      <div id="categoryLinks" class="search-box" style="flex-wrap:wrap"></div>
+      <div id="articlesGrid" class="article-grid"><div class="empty" style="grid-column:1/-1;color:#58677a">جارٍ تحميل المنشورات المنشورة...</div></div>
+    </section>
+
+    <aside class="panel stats-panel" id="stats">
+      <div class="panel-head">أرقام وبيانات</div>
+      <div class="panel-body">
+        <div class="stats-grid">
+          <div class="stat"><b id="articleCount">—</b><span>منشورات منشورة</span></div>
+          <div class="stat"><b id="analystCount">—</b><span>ملفات محللين</span></div>
+          <div class="stat"><b id="categoryCount">—</b><span>أقسام المنصة</span></div>
+          <div class="stat"><b>24/7</b><span>منصة رقمية</span></div>
+        </div>
+        <p style="font-size:11px;color:#cbd5e1;line-height:1.8;margin:14px 0 0">تعرض هذه المساحة بيانات المنصة الفعلية، وتتحدث وفق المحتوى المنشور.</p>
+      </div>
+    </aside>
+
+    <aside class="panel opinion-panel" id="opinions">
+      <div class="panel-head">مقالات رأي وتحليلات</div>
+      <div class="panel-body" id="opinionList"><div class="empty">لا توجد مقالات منشورة في هذا القسم حاليًا.</div></div>
+    </aside>
+  </main>
+
+  <section class="about" id="about">
+    <div>
+      <h2>عن إحداثيات</h2>
+      <p>إحداثيات منصة صحفية مستقلة، تُعنى بتغطية وتحليل القضايا والأحداث والتحولات التي تشكل عالمنا المعاصر، عبر مجالات السياسة والاقتصاد والمال والأعمال والشؤون الدولية والثقافة والمجتمع والتكنولوجيا. نسعى إلى تجاوز نقل الحدث نحو فهم أبعاده وسياقاته وتأثيراته.</p>
+    </div>
+    <div class="founder">
+      <strong>ميار شرف الدين</strong>
+      <span>صحفية وكاتبة<br>مؤسسة منصة إحداثيات</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">إحداثيات ◎</div>
+    <div><a href="#about">عن إحداثيات</a><a href="#latest">آخر المنشورات</a><a href="admin.html">تسجيل الفريق</a><a href="#" onclick="openContact();return false">اتصل بنا</a></div>
+    <div>© <span id="yearNow"></span> إحداثيات - جميع الحقوق محفوظة</div>
+  </footer>
+
+  <button class="floating-contact" onclick="openContact()" aria-label="اتصل بنا" title="اتصل بنا">☏</button>
+
+  <div class="modal-backdrop" id="contactModal" onclick="if(event.target===this)closeContact()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+      <div class="modal-head"><span id="contactTitle">اتصل بنا</span><button class="close" onclick="closeContact()" aria-label="إغلاق">×</button></div>
+      <div class="modal-body">
+        <p>للتواصل مع منصة إحداثيات، اختر إحدى الوسائل التالية:</p>
+        <a class="contact-option whatsapp" href="https://wa.me/201143289559" target="_blank" rel="noopener">واتساب مباشر　☎<br>01143289559</a>
+        <a class="contact-option email" href="mailto:ehdathiyat.media@gmail.com">البريد الإلكتروني　✉<br>ehdathiyat.media@gmail.com</a>
+        <div class="modal-note">مع تحيات<br><strong>مؤسسة منصة إحداثيات</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="articleModal" onclick="if(event.target===this)closeArticle()">
+    <div class="modal" role="dialog" aria-modal="true" style="width:min(760px,100%)">
+      <div class="modal-head"><span>إحداثيات | قراءة وتغطية</span><button class="close" onclick="closeArticle()" aria-label="إغلاق">×</button></div>
+      <div class="modal-body article-modal-body" id="articleModalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    const config = window.EHDATHIYAT_CONFIG || {};
+    const supabaseClient = (window.supabase && config.url && config.anonKey)
+      ? window.supabase.createClient(config.url, config.anonKey) : null;
+
+    let allArticles = [];
+    let allCategories = [];
+
+    function openContact(){document.getElementById('contactModal').classList.add('show')}
+    function closeContact(){document.getElementById('contactModal').classList.remove('show')}
+    function closeArticle(){document.getElementById('articleModal').classList.remove('show')}
+    function escapeHTML(value){
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function formatDate(value){
+      if(!value) return '';
+      return new Date(value).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
+    }
+    function categoryName(article){
+      if(article.category_id){
+        const found=allCategories.find(c=>c.id===article.category_id);
+        if(found) return found.name;
+      }
+      return article.category || 'عام';
+    }
+    function renderCategories(){
+      const host=document.getElementById('categoryLinks');
+      host.innerHTML='<button class="gold-btn" onclick="renderArticles(allArticles)">كل الأقسام</button>'+allCategories.map(c=>
+        `<button class="gold-btn" style="padding:6px 13px;font-size:11px" onclick="filterCategory('${c.id}')">${escapeHTML(c.name)}</button>`
+      ).join('');
+    }
+    function articleCard(article){
+      const image=article.cover_image
+        ? `<img src="${escapeHTML(article.cover_image)}" alt="${escapeHTML(article.title)}" loading="lazy">`
+        : `<span aria-hidden="true">◎</span>`;
+      return `<article class="article-card">
+        <div class="article-image">${image}</div>
+        <div class="article-info">
+          <small>${escapeHTML(categoryName(article))} ${article.published_at?' · '+escapeHTML(formatDate(article.published_at)):''}</small>
+          <h3>${escapeHTML(article.title)}</h3>
+          ${article.summary?`<p>${escapeHTML(article.summary)}</p>`:''}
+          <a class="read-link" href="#" onclick="openArticle('${article.id}');return false">اقرأ المزيد ←</a>
+        </div>
+      </article>`;
+    }
+    function renderArticles(items){
+      const host=document.getElementById('articlesGrid');
+      if(!items.length){host.innerHTML='<div class="empty" style="grid-column:1/-1;color:#58677a">لا توجد منشورات منشورة في هذا القسم حاليًا.</div>';return}
+      host.innerHTML=items.map(articleCard).join('');
+    }
+    function renderOpinions(){
+      const opinionCategory=allCategories.find(c=>c.slug==='analysis-opinion');
+      const items=allArticles.filter(a=>
+        (opinionCategory && a.category_id===opinionCategory.id) ||
+        ['التحليلات والرأي','تحليل','رأي','مقالات رأي'].includes(a.category)
+      ).slice(0,5);
+      const host=document.getElementById('opinionList');
+      host.innerHTML=items.length?items.map(a=>`<div class="opinion-item">
+        <h3><a href="#" onclick="openArticle('${a.id}');return false">${escapeHTML(a.title)}</a></h3>
+        <small>${escapeHTML(categoryName(a))}</small>
+      </div>`).join(''):'<div class="empty">لا توجد مقالات رأي منشورة حاليًا.</div>';
+    }
+    function filterCategory(id){renderArticles(allArticles.filter(a=>a.category_id===id))}
+    function searchArticles(){
+      const q=document.getElementById('searchInput').value.trim().toLocaleLowerCase('ar');
+      if(!q){renderArticles(allArticles);return}
+      renderArticles(allArticles.filter(a=>
+        [a.title,a.summary,a.content,a.category].some(v=>String(v||'').toLocaleLowerCase('ar').includes(q))
+      ));
+    }
+    async function openArticle(id){
+      const article=allArticles.find(a=>a.id===id);
+      if(!article)return;
+      document.getElementById('articleModalBody').innerHTML=
+        `<small>${escapeHTML(categoryName(article))} · ${escapeHTML(formatDate(article.published_at))}</small>
+         <h2>${escapeHTML(article.title)}</h2>
+         ${article.cover_image?`<img src="${escapeHTML(article.cover_image)}" alt="" style="width:100%;max-height:300px;object-fit:cover;border-radius:8px">`:''}
+         ${article.summary?`<p><strong>${escapeHTML(article.summary)}</strong></p>`:''}
+         <div>${escapeHTML(article.content||'')}</div>`;
+      document.getElementById('articleModal').classList.add('show');
+    }
+    async function loadSite(){
+      document.getElementById('todayDate').textContent='📅 '+new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      document.getElementById('yearNow').textContent=new Date().getFullYear();
+      if(!supabaseClient){
+        document.getElementById('articlesGrid').innerHTML='<div class="empty" style="grid-column:1/-1;color:#58677a">تعذر الاتصال بقاعدة البيانات. تأكدي من إعداد ملف config.js.</div>';
+        return;
+      }
+      try{
+        const [catRes,articleRes,analystRes]=await Promise.all([
+          supabaseClient.from('categories').select('id,name,slug,sort_order').eq('is_active',true).order('sort_order'),
+          supabaseClient.from('articles').select('id,title,summary,content,cover_image,category,category_id,status,published_at,created_at').eq('status','published').order('published_at',{ascending:false}),
+          supabaseClient.from('contributors').select('id').eq('is_active',true)
+        ]);
+        if(catRes.error) throw catRes.error;
+        if(articleRes.error) throw articleRes.error;
+        allCategories=catRes.data||[];
+        allArticles=articleRes.data||[];
+        renderCategories();
+        renderArticles(allArticles);
+        renderOpinions();
+        document.getElementById('articleCount').textContent=allArticles.length;
+        document.getElementById('analystCount').textContent=analystRes.error?'—':(analystRes.data||[]).length;
+        document.getElementById('categoryCount').textContent=allCategories.length;
+      }catch(error){
+        console.error('Ehdathiyat loading error:',error);
+        document.getElementById('articlesGrid').innerHTML='<div class="empty" style="grid-column:1/-1;color:#58677a">حدثت مشكلة أثناء تحميل المحتوى. راجعي اتصال قاعدة البيانات وصلاحيات القراءة.</div>';
+      }
+    }
+    document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchArticles()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeContact();closeArticle()}});
+    loadSite();
+  </script>
 </body>
 </html>
