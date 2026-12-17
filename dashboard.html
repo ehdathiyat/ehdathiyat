@@ -17,6 +17,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script defer src="dashboard.js"></script>
+  <script defer src="team-management.js"></script>
 </head>
 
 <body>
@@ -43,6 +44,12 @@
       <p id="welcome-message">جارٍ التحقق من الحساب...</p>
 
       <div id="dashboard-content"></div>
+
+      <section id="team-management" hidden>
+        <div class="ornament"><span></span><i></i><span></span></div>
+        <h2>إدارة فريق إحداثيات</h2>
+        <p>طلبات الانضمام وأعضاء الفريق والصلاحيات.</p>
+      </section>
 
       <div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
 
