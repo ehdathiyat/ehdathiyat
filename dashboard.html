@@ -1,0 +1,63 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061a35">
+
+  <title>لوحة التحكم | إحداثيات</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+
+<body>
+
+  <header class="masthead">
+    <div class="brand">
+      <div>
+        <div class="brand-name">إحداثيات</div>
+        <div class="tagline">نحو قراءة أعمق للعالم</div>
+      </div>
+      <div class="brand-globe" aria-hidden="true">◎</div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="login-card" id="dashboard-card">
+
+      <div class="card-emblem" aria-hidden="true">🌐</div>
+
+      <div class="ornament"><span></span><i></i><span></span></div>
+
+      <h1 id="dashboard-title">لوحة التحكم</h1>
+
+      <p id="welcome-message">جارٍ التحقق من الحساب...</p>
+
+      <div id="dashboard-content"></div>
+
+      <div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
+
+      <button
+        type="button"
+        class="primary-btn"
+        id="logout-button"
+      >
+        تسجيل الخروج
+      </button>
+
+    </section>
+  </main>
+
+  <footer>© 2026 إحداثيات — جميع الحقوق محفوظة</footer>
+
+</body>
+</html>
