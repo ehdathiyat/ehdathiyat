@@ -591,5 +591,11 @@
     }
   }
 
-  initialize();
+    window.addEventListener("ehdathiyat:dashboard-ready", (event) => {
+    const role = event.detail?.role;
+
+    if (["owner", "editor"].includes(role)) {
+      initialize();
+    }
+  });
 })();
