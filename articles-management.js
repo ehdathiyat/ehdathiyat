@@ -30,6 +30,15 @@
     })[char]);
   }
 
+  function createUniqueId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+
+    return "file-" + Date.now() + "-" +
+      Math.random().toString(36).slice(2);
+  }
+
   function showMessage(message, type = "info") {
     const element = document.getElementById("articles-message");
     if (!element) return;
@@ -102,6 +111,11 @@
         cursor: pointer;
         font-family: inherit;
         font-weight: 700;
+      }
+
+      .articles-action-btn:disabled {
+        opacity: .6;
+        cursor: wait;
       }
 
       .articles-save-btn {
@@ -435,7 +449,9 @@
     ];
 
     if (!allowedTypes.includes(file.type)) {
-      throw new Error("صيغة الصورة غير مدعومة. استخدمي JPG أو PNG أو WebP أو GIF.");
+      throw new Error(
+        "صيغة الصورة غير مدعومة. استخدمي JPG أو PNG أو WebP أو GIF."
+      );
     }
 
     if (file.size > 10 * 1024 * 1024) {
@@ -447,7 +463,7 @@
       : file.type.split("/")[1];
 
     const filePath =
-      `${currentUser.id}/articles/${crypto.randomUUID()}.${extension}`;
+      `${currentUser.id}/articles/${createUniqueId()}.${extension}`;
 
     const { error } = await supabaseClient.storage
       .from(BUCKET)
@@ -482,7 +498,9 @@
     );
 
     const saveButton = document.getElementById(
-      status === "draft" ? "save-article-draft" : "submit-article-review"
+      status === "draft"
+        ? "save-article-draft"
+        : "submit-article-review"
     );
 
     saveButton.disabled = true;
@@ -496,7 +514,6 @@
         summary: summary || null,
         content,
         status,
-        author_id: currentUser.id,
         category_id: categoryId || null,
         category: selectedCategory ? selectedCategory.name : null,
         cover_image: coverImage || null,
@@ -507,14 +524,19 @@
       let result;
 
       if (editingArticleId) {
+        // عند التعديل نحافظ على الكاتب الأصلي للمقال.
         result = await supabaseClient
           .from("articles")
           .update(articleData)
           .eq("id", editingArticleId);
       } else {
+        // author_id يُحدد عند إنشاء المقال الجديد فقط.
         result = await supabaseClient
           .from("articles")
-          .insert(articleData);
+          .insert({
+            ...articleData,
+            author_id: currentUser.id
+          });
       }
 
       if (result.error) throw result.error;
@@ -563,7 +585,9 @@
 
     let query = supabaseClient
       .from("articles")
-      .select("id,title,summary,content,status,category,category_id,cover_image,created_at,author_id")
+      .select(
+        "id,title,summary,content,status,category,category_id,cover_image,created_at,author_id"
+      )
       .order("created_at", { ascending: false });
 
     if (currentRole === "contributor") {
@@ -683,6 +707,7 @@
     document.getElementById("article-title").value = article.title || "";
     document.getElementById("article-summary").value = article.summary || "";
     document.getElementById("article-content").value = article.content || "";
+
     document.getElementById("article-category").value =
       article.category_id || "";
 
@@ -740,6 +765,12 @@
     const previewBody = preview.querySelector("#preview-body");
     const previewCategory = preview.querySelector("#preview-category");
     const previewImage = preview.querySelector("#preview-image");
+
+    const previousTemporaryUrl = previewImage.dataset.temporaryUrl;
+
+    if (previousTemporaryUrl) {
+      URL.revokeObjectURL(previousTemporaryUrl);
+    }
 
     previewTitle.textContent = title;
     previewSummary.textContent = summary;
@@ -893,8 +924,8 @@
     initialized = true;
 
     addStyles();
-    createPanel();
     createPreview();
+    createPanel();
   }
 
   window.addEventListener("ehdathiyat:dashboard-ready", event => {
