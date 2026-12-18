@@ -1,4 +1,3 @@
-
 "use strict";
 
 const SUPABASE_URL = window.EHDATHIYAT_SUPABASE_URL;
@@ -7,8 +6,11 @@ const SUPABASE_KEY = window.EHDATHIYAT_SUPABASE_ANON_KEY;
 const messageBox = document.getElementById("message");
 const loginForm = document.getElementById("login-form");
 const signupForm = document.getElementById("signup-form");
+const recoveryForm = document.getElementById("recovery-form");
+const signupLine = document.querySelector(".signup-line");
 
 let supabaseClient = null;
+let recoveryMode = false;
 
 function showMessage(message, type = "info") {
   messageBox.textContent = message;
@@ -26,6 +28,40 @@ function setLoading(button, loading, text) {
   }
 }
 
+function showLoginForm() {
+  recoveryMode = false;
+
+  recoveryForm.classList.add("hidden");
+  signupForm.classList.add("hidden");
+  loginForm.classList.remove("hidden");
+  signupLine.classList.remove("hidden");
+}
+
+function showRecoveryForm() {
+  recoveryMode = true;
+
+  loginForm.classList.add("hidden");
+  signupForm.classList.add("hidden");
+  signupLine.classList.add("hidden");
+  recoveryForm.classList.remove("hidden");
+
+  document.getElementById("new-password").value = "";
+  document.getElementById("confirm-password").value = "";
+
+  showMessage(
+    "تم التحقق من رابط الاستعادة. يمكنك الآن تعيين كلمة مرور جديدة.",
+    "success"
+  );
+}
+
+function clearRecoveryUrl() {
+  window.history.replaceState(
+    {},
+    document.title,
+    window.location.pathname
+  );
+}
+
 // إعداد الاتصال بقاعدة البيانات
 if (SUPABASE_URL && SUPABASE_KEY && window.supabase) {
   supabaseClient = window.supabase.createClient(
@@ -34,6 +70,39 @@ if (SUPABASE_URL && SUPABASE_KEY && window.supabase) {
   );
 } else {
   showMessage("تعذر إعداد الاتصال بقاعدة البيانات.", "error");
+}
+
+// استقبال رابط استعادة كلمة المرور
+if (supabaseClient) {
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY" && session) {
+      showRecoveryForm();
+    }
+  });
+
+  // التحقق من رابط الاستعادة عند فتح الصفحة
+  (async function checkRecoveryLink() {
+    const hashParams = new URLSearchParams(
+      window.location.hash.substring(1)
+    );
+
+    const isRecoveryLink =
+      hashParams.get("type") === "recovery";
+
+    if (isRecoveryLink) {
+      const { data, error } =
+        await supabaseClient.auth.getSession();
+
+      if (!error && data.session) {
+        showRecoveryForm();
+      } else {
+        showMessage(
+          "رابط استعادة كلمة المرور غير صالح أو انتهت صلاحيته. اطلبي رابطًا جديدًا.",
+          "error"
+        );
+      }
+    }
+  })();
 }
 
 // إظهار وإخفاء كلمة المرور
@@ -51,16 +120,14 @@ document.getElementById("toggle-password").addEventListener("click", () => {
 // الانتقال إلى إنشاء حساب
 document.getElementById("show-signup").addEventListener("click", () => {
   loginForm.classList.add("hidden");
-  document.querySelector(".signup-line").classList.add("hidden");
+  signupLine.classList.add("hidden");
   signupForm.classList.remove("hidden");
   showMessage("");
 });
 
 // العودة إلى تسجيل الدخول
 document.getElementById("back-login").addEventListener("click", () => {
-  signupForm.classList.add("hidden");
-  loginForm.classList.remove("hidden");
-  document.querySelector(".signup-line").classList.remove("hidden");
+  showLoginForm();
   showMessage("");
 });
 
@@ -104,6 +171,7 @@ loginForm.addEventListener("submit", async (event) => {
 
     if (profile.approval_status === "pending") {
       await supabaseClient.auth.signOut();
+
       showMessage(
         "حسابك قيد المراجعة. ستتمكنين من الدخول بعد اعتماد الإدارة.",
         "warning"
@@ -113,6 +181,7 @@ loginForm.addEventListener("submit", async (event) => {
 
     if (profile.approval_status === "rejected") {
       await supabaseClient.auth.signOut();
+
       showMessage(
         "لم تتم الموافقة على طلب الانضمام. يرجى التواصل مع الإدارة.",
         "error"
@@ -134,7 +203,10 @@ loginForm.addEventListener("submit", async (event) => {
       return;
     }
 
-    showMessage("تم التحقق بنجاح. جارٍ فتح لوحة التحكم...", "success");
+    showMessage(
+      "تم التحقق بنجاح. جارٍ فتح لوحة التحكم...",
+      "success"
+    );
 
     window.location.replace("dashboard.html");
 
@@ -193,7 +265,7 @@ signupForm.addEventListener("submit", async (event) => {
 
     signupForm.classList.add("hidden");
     loginForm.classList.remove("hidden");
-    document.querySelector(".signup-line").classList.remove("hidden");
+    signupLine.classList.remove("hidden");
 
     showMessage(
       "تم إرسال طلب إنشاء الحساب. راجعي بريدك الإلكتروني لتأكيده، وانتظري اعتماد الإدارة.",
@@ -210,7 +282,7 @@ signupForm.addEventListener("submit", async (event) => {
   }
 });
 
-// استعادة كلمة المرور
+// طلب رابط استعادة كلمة المرور
 document.getElementById("forgot-password").addEventListener("click", async () => {
   if (!supabaseClient) {
     showMessage("إعدادات الاتصال غير مكتملة.", "error");
@@ -225,15 +297,19 @@ document.getElementById("forgot-password").addEventListener("click", async () =>
   }
 
   try {
+    const redirectUrl =
+      window.location.origin +
+      window.location.pathname;
+
     const { error } =
       await supabaseClient.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin + window.location.pathname
+        redirectTo: redirectUrl
       });
 
     if (error) throw error;
 
     showMessage(
-      "إذا كان البريد مسجلًا، فستصلك رسالة لاستعادة كلمة المرور.",
+      "إذا كان البريد مسجلًا، فستصلك رسالة لاستعادة كلمة المرور. افتحي الرابط من نفس المتصفح.",
       "success"
     );
 
@@ -243,4 +319,92 @@ document.getElementById("forgot-password").addEventListener("click", async () =>
       "error"
     );
   }
+});
+
+// حفظ كلمة المرور الجديدة
+recoveryForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!supabaseClient || !recoveryMode) {
+    showMessage(
+      "يجب فتح رابط استعادة صالح أولًا.",
+      "error"
+    );
+    return;
+  }
+
+  const password =
+    document.getElementById("new-password").value;
+
+  const confirmPassword =
+    document.getElementById("confirm-password").value;
+
+  const button =
+    document.getElementById("recovery-button");
+
+  if (password.length < 8) {
+    showMessage(
+      "كلمة المرور يجب ألا تقل عن 8 أحرف.",
+      "error"
+    );
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage(
+      "كلمتا المرور غير متطابقتين.",
+      "error"
+    );
+    return;
+  }
+
+  setLoading(button, true, "جارٍ حفظ كلمة المرور...");
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.updateUser({
+        password: password
+      });
+
+    if (error) throw error;
+
+    if (!data.user) {
+      throw new Error("لم يتم تأكيد تحديث كلمة المرور.");
+    }
+
+    await supabaseClient.auth.signOut({
+      scope: "local"
+    });
+
+    clearRecoveryUrl();
+    showLoginForm();
+
+    document.getElementById("password").value = "";
+
+    showMessage(
+      "تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة.",
+      "success"
+    );
+
+  } catch (error) {
+    showMessage(
+      error.message || "تعذر تغيير كلمة المرور. حاولي مرة أخرى.",
+      "error"
+    );
+  } finally {
+    setLoading(button, false);
+  }
+});
+
+// العودة من نموذج الاستعادة إلى تسجيل الدخول
+document.getElementById("recovery-back-login").addEventListener("click", async () => {
+  if (supabaseClient) {
+    await supabaseClient.auth.signOut({
+      scope: "local"
+    });
+  }
+
+  clearRecoveryUrl();
+  showLoginForm();
+  showMessage("يمكنك تسجيل الدخول من جديد.");
 });
