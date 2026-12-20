@@ -7,125 +7,49 @@
   <meta name="theme-color" content="#061a35">
 
   <title>إحداثيات | نحو قراءة أعمق للعالم</title>
-  <meta name="description" content="إحداثيات منصة تحليلية وإعلامية مستقلة تقدم قراءات أعمق في السياسة والاقتصاد والعلوم والثقافة والفنون والرياضة.">
+  <meta name="description" content="إحداثيات منصة تحليلية وإعلامية مستقلة.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  <link rel="stylesheet" href="home.css">
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #061a35;
+    }
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script defer src="home.js"></script>
+    body {
+      overflow-x: hidden;
+    }
+
+    .reference-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1536px;
+      margin: 0 auto;
+      line-height: 0;
+    }
+
+    .reference-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+    }
+  </style>
 </head>
 
-<body class="home-page">
-
-  <!-- رأس المنصة -->
-  <header class="home-header">
-    <div class="home-container home-header-inner">
-
-      <div class="home-brand">
-        <div class="home-brand-logo" aria-hidden="true">◎</div>
-
-        <div>
-          <div class="home-brand-name">إحداثيات</div>
-          <div class="home-brand-tagline">
-            نحو قراءة أعمق للعالم
-          </div>
-        </div>
-      </div>
-
-      <div class="home-header-meta">
-        <span>منصة للتحليل والمعرفة والإعلام</span>
-        <a href="login.html">دخول فريق إحداثيات ↪</a>
-      </div>
-
-    </div>
-  </header>
-
-  <!-- القائمة الرئيسية -->
-  <nav class="home-navigation" aria-label="الأقسام الرئيسية">
-    <div class="home-container home-navigation-inner">
-      <div id="home-nav">
-        <a class="home-nav-link" href="#home-featured">
-          الرئيسية
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- شريط آخر المنشورات -->
-  <div class="home-breaking-bar">
-    <div class="home-container" id="home-breaking">
-      <span class="breaking-label">إحداثيات</span>
-      <span>نحو قراءة أعمق للعالم</span>
-    </div>
-  </div>
-
-  <!-- رسائل تحميل المحتوى -->
-  <div id="home-status" class="home-status" role="status" aria-live="polite">
-    جارٍ تحميل محتوى إحداثيات...
-  </div>
-
-  <!-- المحتوى الرئيسي -->
-  <main class="home-main">
-    <div class="home-container">
-
-      <!-- المقال الرئيسي -->
-      <section id="home-featured" aria-label="أبرز المنشورات">
-        <div class="home-featured-empty">
-          <h2>إحداثيات</h2>
-          <p>نحو قراءة أعمق للعالم</p>
-        </div>
-      </section>
-
-      <!-- أقسام المقالات -->
-      <div id="home-articles">
-
-        <div class="home-empty">
-          <h2>مرحبًا بكم في إحداثيات</h2>
-          <p>نقدم قراءة تحليلية متعمقة للعالم من حولنا.</p>
-        </div>
-
-      </div>
-
-      <!-- عن المنصة -->
-      <section class="home-about" id="about">
-        <h2>عن إحداثيات</h2>
-
-        <p>
-          إحداثيات منصة تحليلية وإعلامية تهدف إلى تقديم
-          قراءة أعمق للأحداث والتحولات العالمية،
-          من خلال التحليل السياسي والاقتصادي والعلمي
-          والثقافي والفني والرياضي، وإصدارات معرفية متنوعة.
-        </p>
-      </section>
-
-    </div>
+<body>
+  <main class="reference-stage">
+    <img
+      class="reference-image"
+      src="design-reference.webp"
+      alt="منصة إحداثيات"
+    >
   </main>
-
-  <!-- تذييل الموقع -->
-  <footer class="home-footer">
-    <div class="home-container home-footer-inner">
-
-      <div>
-        <div class="home-footer-brand">إحداثيات</div>
-        <p>نحو قراءة أعمق للعالم</p>
-      </div>
-
-      <div class="home-footer-links">
-        <a href="#home-featured">الرئيسية</a>
-        <a href="#home-articles">المقالات والتحليلات</a>
-        <a href="#about">عن إحداثيات</a>
-        <a href="login.html">دخول الفريق</a>
-      </div>
-
-      <p>© 2026 إحداثيات — جميع الحقوق محفوظة</p>
-
-    </div>
-  </footer>
-
 </body>
 </html>
